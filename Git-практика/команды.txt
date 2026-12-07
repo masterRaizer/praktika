@@ -1,0 +1,355 @@
+========================================================================
+ КОМАНДЫ ДЛЯ ПРАКТИЧЕСКИХ РАБОТ ПО GIT (GitHub, ветки, GitLab, GitFlic)
+========================================================================
+
+# КАК ПОЛЬЗОВАТЬСЯ:
+#  1. Откройте Git Bash (Пуск -> Git Bash). НЕ cmd и НЕ PowerShell.
+#  2. Замените в командах ВАШ_ЛОГИН на свой логин, "Ваше Имя" на своё имя,
+#     vasha_pochta@example.com на свою почту (удобно: Блокнот -> Правка -> Заменить).
+#  3. Копируйте команды блоками и вставляйте в Git Bash: Shift+Insert
+#     или правая кнопка мыши -> Paste. Строки с # — комментарии,
+#     их можно вставлять вместе с командами, они ничего не делают.
+#  4. [В БРАУЗЕРЕ] — эти шаги делаются на сайте, а не в Git Bash.
+#  5. Если вывод длинный и внизу двоеточие (:) — нажмите q.
+#
+# Все команды проверены: выполнены по порядку в bash на git 2.43
+# (сайты заменены локальными репозиториями) — без ошибок и предупреждений.
+# Подробная инструкция с кнопками «Копировать»: файл инструкция.html (открыть в браузере)
+
+
+========================================================================
+ ПОДГОТОВКА: УСТАНОВКА И НАСТРОЙКА GIT (ОДИН РАЗ)
+========================================================================
+# Источник: Презентации «Руководство по Git» и «Освоение Git и GitHub»
+# Цель: Установить Git, открыть Git Bash и указать имя и почту, которые будут подписывать коммиты.
+
+# ---- Шаг 1. [В БРАУЗЕРЕ] Установите Git ----
+#   1. Откройте сайт git-scm.com/download/win и скачайте установщик для 64-битной Windows.
+#   2. Запустите установщик и нажимайте «Next», оставляя настройки по умолчанию.
+#   3. Откройте меню «Пуск» → найдите Git Bash → запустите. Все команды ниже вводятся именно в Git Bash (не в cmd и не в PowerShell).
+#   4. Вставка в Git Bash: Shift+Insert или правая кнопка мыши → Paste. Копирование: просто выделите текст мышью.
+
+# ---- Шаг 2. Проверьте, что Git установлен ----
+git --version
+#   ^ Должна появиться строка вида git version 2.xx.x.windows.x
+
+# ---- Шаг 3. Укажите своё имя и почту (замените на свои) ----
+git config --global user.name "Ваше Имя"
+git config --global user.email "vasha_pochta@example.com"
+#   ^ Почта — та же, что при регистрации на GitHub / GitLab / GitFlic.
+
+# ---- Шаг 4. Полезные настройки (чтобы не было лишних предупреждений) ----
+git config --global init.defaultBranch main
+git config --global pull.rebase false
+git config --global core.quotepath off
+git config --global core.autocrlf false
+#   ^ Основная ветка новых репозиториев будет называться main; git pull будет делать обычное слияние; русские имена файлов будут отображаться нормально; не будет предупреждений «LF will be replaced by CRLF».
+
+# ---- Шаг 5. Проверьте настройки ----
+git config --list --global
+#   ^ В списке должны быть user.name и user.email. Если список длинный — листайте стрелками, выход — клавиша q.
+
+# Проверка результата:
+#   - git --version показывает версию
+#   - git config --list --global показывает ваше имя и почту
+# Частые ошибки:
+#   * git: command not found  ->  Git не установлен или вы открыли не Git Bash. Установите Git и запустите именно Git Bash.
+#   * Опечатка в имени или почте  ->  Просто выполните команду git config --global user.name / user.email ещё раз с правильным значением.
+
+========================================================================
+ РАБОТА 1. ПЕРВЫЙ ПРОЕКТ НА GITHUB
+========================================================================
+# Источник: Презентации «Освоение Git и GitHub: руководство для начинающих» и «Руководство по Git»
+# Цель: Зарегистрироваться на GitHub, создать репозиторий test-github, сделать первый коммит и опубликовать проект.
+
+# ---- Шаг 1. [В БРАУЗЕРЕ] Регистрация и создание репозитория на GitHub ----
+#   1. Откройте github.com → Sign up, зарегистрируйтесь.
+#   2. Подтвердите почту по ссылке из первого письма GitHub (без этого нельзя создавать репозитории).
+#   3. Нажмите на аватар справа вверху → Your profile → вкладка Repositories → New.
+#   4. Repository name: test-github, выберите Public.
+#   5. Важно: НЕ ставьте галочку «Add a README file» — репозиторий должен быть пустым.
+#   6. Нажмите Create repository.
+
+# ---- Шаг 2. Создайте папку проекта и перейдите в неё ----
+mkdir -p ~/Documents/GitHub/test-github
+cd ~/Documents/GitHub/test-github
+#   ^ ~ — это ваша домашняя папка (C:/Users/Имя). Папка создастся в «Документах».
+
+# ---- Шаг 3. Создайте файл README.md и инициализируйте репозиторий ----
+echo "# test-github" >> README.md
+git init
+#   ^ git init создаёт скрытую папку .git — в ней Git хранит историю.
+
+# ---- Шаг 4. Добавьте файл в коммит и проверьте статус ----
+git status
+git add README.md
+git status
+#   ^ Первый git status покажет README.md красным (не добавлен), второй — зелёным (готов к коммиту). Вместо git add README.md можно написать git add . — добавятся все изменённые файлы.
+
+# ---- Шаг 5. Сделайте первый коммит и посмотрите историю ----
+git commit -m "first commit"
+git status
+git log
+#   ^ После коммита git status пишет «nothing to commit, working tree clean». Если git log не помещается на экран — выход клавишей q.
+
+# ---- Шаг 6. Назовите основную ветку main и привяжите GitHub ----
+git branch -M main
+git remote add origin https://github.com/ВАШ_ЛОГИН/test-github.git
+git remote -v
+#   ^ origin — имя удалённого сервера. git remote -v покажет две строки (fetch и push).
+
+# ---- Шаг 7. Отправьте проект на GitHub ----
+git push -u origin main
+#   ^ При первом push откроется окно входа в GitHub — нажмите «Sign in with your browser» и подтвердите. Флаг -u запоминает связь, дальше можно писать просто git push.
+
+# ---- Шаг 8. [В БРАУЗЕРЕ] Проверьте результат ----
+#   1. Обновите страницу репозитория на GitHub — там появится файл README.md и коммит «first commit».
+
+# ---- Шаг 9. Справка по командам (для самостоятельного изучения) ----
+git help
+git help clone
+#   ^ git help clone открывает справку в браузере. Бесплатный тренажёр: learngitbranching.js.org
+
+# Проверка результата:
+#   - На GitHub в репозитории test-github есть README.md
+#   - git log показывает коммит first commit
+#   - git remote -v показывает адрес github.com
+# Частые ошибки:
+#   * error: remote origin already exists  ->  Адрес уже добавлен. Исправить: git remote set-url origin https://github.com/ВАШ_ЛОГИН/test-github.git
+#   * error: src refspec main does not match any  ->  Вы ещё не сделали коммит или не переименовали ветку. Выполните git add, git commit, git branch -M main и повторите push.
+#   * ! [rejected] ... (fetch first)  ->  Репозиторий на GitHub создан с README. Выполните git pull origin main --allow-unrelated-histories --no-edit, затем git push -u origin main.
+#   * Authentication failed / 403  ->  Войдите через окно «Sign in with your browser». Если окна нет — обновите Git для Windows (в нём есть Git Credential Manager).
+#   * fatal: not a git repository  ->  Вы не в папке проекта. Выполните cd ~/Documents/GitHub/test-github
+
+========================================================================
+ РАБОТА 2. СОВМЕСТНАЯ РАБОТА НАД ПРОЕКТОМ: ВЕТКИ, СЛИЯНИЕ, КОНФЛИКТЫ
+========================================================================
+# Источник: Презентация «Совместная работа над проектом с Git»
+# Цель: Научиться создавать ветки, переключаться между ними, сливать их в main, отправлять на GitHub, клонировать проект и разрешать конфликт слияния.
+
+# ---- Шаг 1. [В БРАУЗЕРЕ] Перед началом ----
+#   1. Должна быть выполнена Работа 1: репозиторий test-github существует на GitHub и в папке ~/Documents/GitHub/test-github.
+#   2. Если вы работаете в Visual Studio / VS Code — можно открыть встроенный терминал (View → Terminal), выбрать в нём Git Bash и вводить те же команды.
+
+# ---- Шаг 2. Перейдите в проект и обновите main ----
+cd ~/Documents/GitHub/test-github
+git checkout main
+git pull origin main
+#   ^ Перед началом новой задачи всегда подтягивайте свежий main с сервера.
+
+# ---- Шаг 3. Создайте ветку для задачи и сделайте в ней коммит ----
+git checkout -b feature/news
+echo "Модуль новостей: вывод списка новостей" > news.txt
+git status
+git add news.txt
+git commit -m "Добавлен модуль новостей"
+#   ^ git checkout -b создаёт ветку и сразу переключается в неё. Можно и в два шага: git branch feature/news, затем git checkout feature/news.
+
+# ---- Шаг 4. Отправьте ветку на GitHub (чтобы её увидели другие) ----
+git push -u origin feature/news
+#   ^ На GitHub в списке веток появится feature/news.
+
+# ---- Шаг 5. Посмотрите отличия ветки от main ----
+git diff main feature/news
+git branch
+#   ^ git diff показывает добавленные строки зелёным (выход — q). git branch показывает все ветки, текущая отмечена звёздочкой.
+
+# ---- Шаг 6. Слейте ветку в main и отправьте на GitHub ----
+git checkout main
+git pull origin main
+git merge --no-edit feature/news
+git push origin main
+#   ^ --no-edit — чтобы Git не открывал текстовый редактор для сообщения слияния.
+
+# ---- Шаг 7. Удалите ненужную ветку (локально и на GitHub) ----
+git branch -d feature/news
+git push origin --delete feature/news
+
+# ---- Шаг 8. «Друг» клонирует проект и вносит изменение ----
+cd ~/Documents/GitHub
+git clone https://github.com/ВАШ_ЛОГИН/test-github.git test-github-friend
+cd test-github-friend
+echo "Модуль авторизации: вход и регистрация" > auth.txt
+git add auth.txt
+git commit -m "Добавлена авторизация"
+git push origin main
+#   ^ Так работает второй участник команды: git clone скачивает проект со всей историей и ветками. Здесь мы имитируем друга во второй папке.
+
+# ---- Шаг 9. Вернитесь в свою папку и получите изменения друга ----
+cd ~/Documents/GitHub/test-github
+git pull origin main
+ls
+#   ^ Появится файл auth.txt — изменения друга пришли к вам.
+
+# ---- Шаг 10. Подготовка конфликта: одна и та же строка в двух ветках ----
+git checkout -b feature/title
+echo "# Hello, World! (версия из ветки feature/title)" > README.md
+git commit -am "Заголовок из ветки feature/title"
+git checkout main
+echo "# Hello, World! (версия из ветки main)" > README.md
+git commit -am "Заголовок из ветки main"
+#   ^ git commit -am — добавить все изменённые (уже отслеживаемые) файлы и сразу закоммитить.
+
+# ---- Шаг 11. Слияние — здесь Git сообщит о конфликте (так и задумано) ----
+# !!! Эта команда специально вызывает конфликт — сообщение CONFLICT ожидаемо.
+git merge feature/title
+#   ^ Ожидаемый вывод: CONFLICT (content): Merge conflict in README.md … Automatic merge failed. Это не ошибка выполнения — это учебный конфликт, его нужно разрешить.
+
+# ---- Шаг 12. Посмотрите конфликт ----
+git status
+cat README.md
+#   ^ В файле будут метки: <<<<<<< HEAD — ваша версия (main), ======= — разделитель, >>>>>>> feature/title — версия из ветки.
+
+# ---- Шаг 13. Разрешите конфликт и завершите слияние ----
+echo "# Hello, World!" > README.md
+git add README.md
+git commit -m "Merged feature/title, fixed conflict"
+#   ^ Вместо echo можно открыть README.md в Блокноте/VS Code, оставить нужный текст и удалить строки-метки <<<<<<<, =======, >>>>>>>.
+
+# ---- Шаг 14. Отправьте результат и посмотрите граф истории ----
+git push origin main
+git branch -d feature/title
+git log --oneline --graph --all
+#   ^ Граф покажет, как ветки расходились и сливались. Для VS Code удобно расширение Git Graph.
+
+# Проверка результата:
+#   - На GitHub в main есть news.txt и auth.txt
+#   - README.md содержит «# Hello, World!» без меток конфликта
+#   - git log --oneline --graph показывает слияние веток
+# Частые ошибки:
+#   * error: pathspec 'main' did not match  ->  Основная ветка у вас называется master. Подставляйте master вместо main во всех командах.
+#   * Открылся редактор Vim после git merge/pull  ->  Нажмите Esc, наберите :wq и Enter. Чтобы не открывался — добавляйте --no-edit.
+#   * error: The branch 'X' is not fully merged  ->  Ветка не слита. Сначала git merge X в main, либо удалите принудительно git branch -D X.
+#   * You have not concluded your merge (MERGE_HEAD exists)  ->  Конфликт ещё не разрешён: исправьте файл, git add, git commit. Отменить слияние: git merge --abort.
+#   * ! [rejected] main -> main (fetch first)  ->  На сервере есть новые коммиты. Выполните git pull origin main, затем git push origin main.
+
+========================================================================
+ РАБОТА 3. ОСНОВЫ РАБОТЫ В GITLAB
+========================================================================
+# Источник: Практическая работа «Основы работы в GitLab»
+# Цель: Зарегистрироваться в GitLab, создать проект, клонировать его, сделать коммит, создать ветку и Merge Request.
+
+# ---- Шаг 1. [В БРАУЗЕРЕ] Часть 1–2. Регистрация и создание проекта ----
+#   1. Откройте gitlab.com → Sign in → Register now.
+#   2. Введите email, пароль, имя и username (запишите его). Подтвердите почту кодом из письма.
+#   3. Ответы на вопросы: Role = Software Developer; I'm signing up… = I want to learn the basics of Git; What would you like to do = Create a new project; Who will be using = Just me.
+#   4. Group name = ваш username, Project name = test → Create project. На экране приглашения коллег — Cancel.
+#   5. Создайте рабочий проект: + → New project → Create blank project.
+#   6. Project name = fashion-avatar-practice, Visibility = Private, галочка Initialize repository with a README — поставить. Create project.
+#   7. В проекте нажмите синюю кнопку Code → скопируйте ссылку Clone with HTTPS. Сверьте её с адресом в команде ниже — если отличается (например, проект в группе), вставьте свою.
+
+# ---- Шаг 2. Часть 3. Клонирование проекта ----
+mkdir -p ~/Documents/GitLab
+cd ~/Documents/GitLab
+git clone https://gitlab.com/ВАШ_ЛОГИН/fashion-avatar-practice.git
+cd fashion-avatar-practice
+#   ^ При клонировании приватного проекта откроется окно входа в GitLab — войдите через браузер.
+
+# ---- Шаг 3. Настройка Git для этого проекта ----
+git config user.name "Ваше Имя"
+git config user.email "vasha_pochta@example.com"
+#   ^ Без --global настройки действуют только в этой папке (если вы уже делали «Подготовку», шаг можно пропустить).
+
+# ---- Шаг 4. Часть 4. Первый коммит и push ----
+echo "Привет, GitLab! Это мой первый коммит." > hello.txt
+git status
+git add hello.txt
+git commit -m "Добавлен файл hello.txt с приветствием"
+git push origin main
+#   ^ git status до add покажет hello.txt как untracked (неотслеживаемый). После push обновите страницу проекта — появится hello.txt.
+
+# ---- Шаг 5. Часть 5. Новая ветка и изменения в ней ----
+git checkout -b feature/greeting
+echo "Это изменение сделано в отдельной ветке." >> hello.txt
+git add hello.txt
+git commit -m "Добавлено приветствие в ветке feature/greeting"
+git push origin feature/greeting
+#   ^ >> дописывает строку в конец файла (> перезаписал бы файл).
+
+# ---- Шаг 6. [В БРАУЗЕРЕ] Merge Request в GitLab ----
+#   1. Слева Code → Merge requests → New merge request.
+#   2. Source branch = feature/greeting, Target branch = main → Compare branches and continue.
+#   3. Title: «Добавлено приветствие в ветке feature/greeting», Description: «Этот MR добавляет новую строку в файл hello.txt для демонстрации работы с ветками.» → Create merge request.
+#   4. Код-ревью: напарник открывает вкладку Changes, пишет комментарий «Всё хорошо, можно мержить» и нажимает Approve.
+#   5. Нажмите Merge.
+
+# ---- Шаг 7. Обновите локальную ветку main ----
+git checkout main
+git pull origin main
+cat hello.txt
+git log --oneline --graph --all
+#   ^ В hello.txt должны быть обе строки — изменения из ветки пришли в main.
+
+# Проверка результата:
+#   - В GitLab в main есть hello.txt с двумя строками
+#   - Code → Branches — видна ветка feature/greeting
+#   - Merge requests — MR в статусе Merged
+# Частые ошибки:
+#   * Не приходит код подтверждения  ->  Проверьте папку «Спам». Если нет — зарегистрируйтесь с другим email.
+#   * HTTP Basic: Access denied / Authentication failed  ->  Войдите через окно браузера. Если просит пароль и не принимает — создайте Personal Access Token (аватар → Edit profile → Access tokens, права read_repository и write_repository) и введите его вместо пароля.
+#   * fatal: repository ... not found  ->  Адрес отличается: скопируйте точный адрес из кнопки Code → Clone with HTTPS.
+#   * error: src refspec main does not match any  ->  В проекте основная ветка называется master. Используйте master вместо main.
+#   * MR не создаётся  ->  Ветка не отправлена: выполните git push origin feature/greeting.
+#   * «Merge blocked»  ->  Нужен Approve напарника или есть конфликт — попросите одобрить MR.
+
+========================================================================
+ РАБОТА 4. ОСНОВЫ РАБОТЫ В GITFLIC
+========================================================================
+# Источник: Практическая работа «Основы работы в GitFlic»
+# Цель: Зарегистрироваться в GitFlic, создать проект, клонировать его, сделать коммит, создать ветку и Merge Request.
+
+# ---- Шаг 1. [В БРАУЗЕРЕ] Часть 1–2. Регистрация и создание проекта ----
+#   1. Откройте gitflic.ru → Регистрация. Введите логин, email, пароль, согласитесь с условиями → Зарегистрироваться. Подтвердите почту по ссылке из письма.
+#   2. Справа вверху + (Создать) → Новый проект.
+#   3. Название = fashion-avatar-practice, язык — любой (например, Python), ветка по умолчанию — master, приватность — Приватный, галочка README.md — поставить. Создать проект.
+#   4. В проекте нажмите Клонировать и скопируйте HTTPS-ссылку. Сверьте её с адресом в команде ниже — если отличается, вставьте свою.
+
+# ---- Шаг 2. Часть 3. Клонирование проекта ----
+mkdir -p ~/Documents/GitFlic
+cd ~/Documents/GitFlic
+git clone https://gitflic.ru/project/ВАШ_ЛОГИН/fashion-avatar-practice.git
+cd fashion-avatar-practice
+#   ^ Git попросит логин и пароль от GitFlic.
+
+# ---- Шаг 3. Настройка Git (если ещё не делали «Подготовку») ----
+git config --global user.name "Ваше Имя"
+git config --global user.email "vasha_pochta@example.com"
+
+# ---- Шаг 4. Часть 4. Первый коммит и push ----
+echo "Привет, GitFlic! Это мой первый коммит." > hello.txt
+git status
+git add hello.txt
+git commit -m "Добавлен файл hello.txt"
+git push -u origin master
+#   ^ Параметр -u связывает локальную ветку с удалённой — дальше можно писать просто git push.
+
+# ---- Шаг 5. Часть 5. Новая ветка и изменения в ней ----
+git checkout -b feature/greeting
+echo "Это изменение сделано в отдельной ветке." >> hello.txt
+git add hello.txt
+git commit -m "Добавлено приветствие в ветке feature/greeting"
+git push origin feature/greeting
+
+# ---- Шаг 6. [В БРАУЗЕРЕ] Merge Request в GitFlic ----
+#   1. В проекте откройте Запросы на слияние → Создать.
+#   2. Источник = feature/greeting, Цель = master, Заголовок «Добавлено приветствие в ветке feature/greeting», кратко опишите изменения → Создать.
+#   3. Код-ревью: напарник открывает вкладку Изменения, оставляет комментарий «Всё хорошо» и нажимает Утвердить.
+#   4. Нажмите Слить.
+
+# ---- Шаг 7. Обновите локальную ветку master ----
+git checkout master
+git pull origin master
+cat hello.txt
+git log --oneline --graph --all
+#   ^ В hello.txt должны быть обе строки.
+
+# Проверка результата:
+#   - В GitFlic на странице проекта есть все коммиты
+#   - Раздел «Ветки» — видна feature/greeting
+#   - «Запросы на слияние» — MR слит
+# Частые ошибки:
+#   * Не приходит письмо подтверждения  ->  Проверьте «Спам». Если нет — зарегистрируйтесь с другим email.
+#   * git clone выдаёт ошибку  ->  Проверьте, что ссылка скопирована полностью; введите логин и пароль GitFlic.
+#   * git push просит логин/пароль  ->  Введите логин и пароль от GitFlic. Если не принимает — создайте токен доступа в настройках профиля и введите его вместо пароля.
+#   * error: src refspec master does not match any  ->  Основная ветка называется main — подставьте main вместо master.
+#   * «Слияние заблокировано»  ->  Нужен Approve — попросите напарника утвердить MR.
