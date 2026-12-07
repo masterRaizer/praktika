@@ -8,6 +8,7 @@ body{margin:0;font:15px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans
 a{color:var(--acc)}code{font:13px Consolas,"JetBrains Mono",monospace;background:#eef1f6;padding:1px 6px;border-radius:5px}
 .layout{display:grid;grid-template-columns:270px 1fr;min-height:100vh}
 aside{position:sticky;top:0;height:100vh;overflow:auto;background:#10151f;color:#c9d1dc;padding:22px 16px}
+aside .home{display:inline-block;margin:0 6px 16px;color:#9cc0ff;text-decoration:none;font-size:13.5px;font-weight:600}aside .home:hover{color:#fff}
 aside .brand{font-weight:700;color:#fff;font-size:17px;line-height:1.3;margin:0 6px 4px}
 aside .sub{font-size:12.5px;color:#8b96a8;margin:0 6px 18px}
 aside nav a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;color:#c9d1dc;text-decoration:none;margin-bottom:3px}
@@ -58,7 +59,7 @@ ol.web{margin:0;padding-left:20px}ol.web li{margin:4px 0}
 @media(max-width:900px){.layout{grid-template-columns:1fr}aside{position:relative;height:auto}.vars,.rules,.fin{grid-template-columns:1fr}}
 @media print{aside,.copy,.chk,.top-actions{display:none}.layout{display:block}.step{break-inside:avoid}}
 </style></head><body><div class="layout">
-<aside><div class="brand">Практические работы по Git</div><div class="sub">МДК 02.02 · Инструментальные средства разработки ПО</div>
+<aside><a class="home" href="../%D0%9D%D0%B0%D1%87%D0%B0%D1%82%D1%8C_%D0%B7%D0%B4%D0%B5%D1%81%D1%8C.html">← На главную</a><div class="brand">Практические работы по Git</div><div class="sub">МДК 02.02 · Инструментальные средства разработки ПО</div>
 <nav><a href="#setup" data-w="setup"><span class="num">0</span><span class="nm">Подготовка Git</span><span class="pg" id="pg-setup"></span></a><a href="#github" data-w="github"><span class="num">1</span><span class="nm">GitHub: первый проект</span><span class="pg" id="pg-github"></span></a><a href="#team" data-w="team"><span class="num">2</span><span class="nm">Ветки и конфликты</span><span class="pg" id="pg-team"></span></a><a href="#gitlab" data-w="gitlab"><span class="num">3</span><span class="nm">GitLab</span><span class="pg" id="pg-gitlab"></span></a><a href="#gitflic" data-w="gitflic"><span class="num">4</span><span class="nm">GitFlic</span><span class="pg" id="pg-gitflic"></span></a><a href="#drawio"><span class="num">★</span><span class="nm">Диаграммы draw.io</span></a></nav>
 <div class="side-note">Отметки «сделано» сохраняются в этом браузере. Все команды — для <b>Git Bash</b>.</div></aside>
 <main>
@@ -252,7 +253,7 @@ git log --oneline --graph --all"><div class="ln"><span class="pr">$</span><span 
 </section>
 <section class="work" id="drawio">
 <div class="wh"><div class="wn">Дополнительно</div><h2>Как открыть диаграммы draw.io (ПР № 2–6)</h2>
-<p class="goal">Диаграммы лежат в папке <code>UML-диаграммы</code> рядом с этой папкой. Для каждой есть файл <code>.drawio</code> (редактируемый) и <code>.png</code> (картинка для отчёта).</p></div>
+<p class="goal">Все диаграммы с предпросмотром — на <a href="../%D0%9D%D0%B0%D1%87%D0%B0%D1%82%D1%8C_%D0%B7%D0%B4%D0%B5%D1%81%D1%8C.html">главной странице</a>, файлы — в папке <code>UML-диаграммы</code>. Для каждой есть файл <code>.drawio</code> (редактируемый) и <code>.png</code> (картинка для отчёта).</p></div>
 <div class="step"><div class="sb"><h3>Открыть и отредактировать</h3><ol class="web">
 <li>Откройте <a href="https://app.diagrams.net" target="_blank">app.diagrams.net</a> (draw.io в браузере) → <b>Open Existing Diagram</b> (или <b>Файл → Открыть с устройства</b>) → выберите файл <code>.drawio</code>.</li>
 <li>Либо установите программу draw.io Desktop и откройте файл двойным щелчком.</li>
